@@ -122,7 +122,7 @@ Already in place and tested — re-check it the same day:
 
 ## 4. One thing that stays out of the repository
 
-The public host lives in `/home/ubuntu/ztockz-data/engine.env` (`MEE_PUBLIC_ORIGIN`)
+The public host lives in `/home/ubuntu/ztockz-data/engine.env` (`VITE_PUBLIC_ORIGIN`)
 and in the box's tunnel config — never in the checkout. A test refuses that host
 anywhere under `app/`, `web/` or `tests/`; if it ever fails, something got
 hard-coded and the deployment lost the ability to move domains.

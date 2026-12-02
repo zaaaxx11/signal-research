@@ -21,7 +21,7 @@ die() { printf '\033[1;31mFAILED: %s\033[0m\n' "$*"; log "FAIL: $*"; exit 1; }
 # disagrees with the running service after a failed deploy.
 rollback() {
   git checkout --quiet "$local_sha" 2>/dev/null
-  (cd web && VITE_PUBLIC_ORIGIN="${MEE_PUBLIC_ORIGIN:-}" npm run build >/dev/null 2>&1)
+  (cd web && export VITE_PUBLIC_ORIGIN="${VITE_PUBLIC_ORIGIN:-${MEE_PUBLIC_ORIGIN:-}}" && npm run build >/dev/null 2>&1)
 }
 
 cd "$REPO" || die "repo not found at $REPO"
@@ -51,7 +51,10 @@ git reset --hard --quiet origin/main || die "git reset failed"
 after=$(git rev-parse HEAD)
 
 say "3/5 Build UI"
-export VITE_PUBLIC_ORIGIN="${MEE_PUBLIC_ORIGIN:-}"
+# The build is told the public host through VITE_PUBLIC_ORIGIN. It lives in the
+# box's environment file (not MEE_-prefixed, so the app's config guard does not
+# warn about a setting the runtime never reads).
+export VITE_PUBLIC_ORIGIN="${VITE_PUBLIC_ORIGIN:-${MEE_PUBLIC_ORIGIN:-}}"
 if ! (cd web && npm run build >/dev/null 2>&1); then
   log "FAIL: UI build failed; restoring the previous bundle"
   rollback
