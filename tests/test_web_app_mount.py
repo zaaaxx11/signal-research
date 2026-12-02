@@ -139,7 +139,7 @@ def test_app_prefix_serves_the_shell(client: TestClient) -> None:
     assert response.status_code == 200, "the entry point must not redirect"
     assert "text/html" in response.headers["content-type"]
     assert '<div id="root">' in response.text
-    assert "<title>Ztockz" in response.text
+    assert "<title>Signal Research" in response.text
     assert "/ui/app.js" not in response.text
 
 
