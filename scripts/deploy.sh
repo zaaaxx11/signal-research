@@ -59,8 +59,11 @@ if ! (cd web && npm run build >/dev/null 2>&1); then
 fi
 
 say "4/5 Quick tests"
+# Tests must see a clean environment, not the box's production settings:
+# MEE_* vars (e.g. the real snapshot path) flip health checks to "degraded"
+# and fail tests that expect a controlled state.
 GATE="tests/test_engine_audit.py tests/test_config_guard.py tests/test_screen_schema.py tests/test_web_app_mount.py tests/test_api_health.py tests/test_api_crawl_documents.py"
-if ! .venv/bin/python -m pytest -q --tb=no -x $GATE >/dev/null 2>&1; then
+if ! env -i PATH="$PATH" HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" .venv/bin/python -m pytest -q --tb=no -x $GATE >/dev/null 2>&1; then
   log "FAIL: the test gate failed ($GATE)"
   rollback
   die "tests failed — previous release restored and keeps serving"
