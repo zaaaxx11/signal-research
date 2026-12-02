@@ -141,6 +141,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.background import BackgroundTask
 
 from app.api.cache import cache_headers, not_modified
+from app.engine.paths import cache_dir
 from app.screen.saved import SavedScreenStore
 from app.api.encoding import GZIP_MINIMUM, compress, wants_gzip
 from app.api.markets import runtime_of
@@ -1062,7 +1063,7 @@ async def _current_universe(
     from app.screen.dilution_overlay import _current as _dilution_current
     if not _dilution_current:
         try:
-            precompute_dilution(cache_dir=Path("data/cache"))
+            precompute_dilution(cache_dir=cache_dir())
         except Exception:
             logger.warning("Dilution precompute failed, continuing without dilution data")
 

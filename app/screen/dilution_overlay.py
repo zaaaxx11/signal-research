@@ -32,7 +32,12 @@ def precompute(
         return dict(_current)
 
     if snapshot_path is None:
-        snapshot_path = Path("ztockz-data/engine-snapshot.json")  # symlink to latest
+        # The one resolver the engine uses everywhere: ``MEE_ENGINE_SNAPSHOT``
+        # or ``<data>/engine-snapshot.json``. A hardcoded relative path broke
+        # whenever the process working directory was not the repo root.
+        from app.engine.paths import snapshot_path as _resolve_snapshot
+
+        snapshot_path = _resolve_snapshot()
 
     snapshot_path = Path(snapshot_path)
     if not snapshot_path.exists():

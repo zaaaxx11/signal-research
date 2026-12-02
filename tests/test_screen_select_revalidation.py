@@ -377,8 +377,13 @@ async def test_a_request_without_a_validator_still_builds_and_ships_the_body(
     assert sorted(response.headers) == [
         "cache-control",
         "content-length",
+        "content-security-policy",
         "content-type",
         "etag",
+        "permissions-policy",
+        "referrer-policy",
+        "x-content-type-options",
+        "x-frame-options",
         "x-scan-cache",
     ], "a 200 ships exactly the headers it shipped before the revision moved"
     assert probes.total > 0, "no validator, no shortcut: the answer is built"

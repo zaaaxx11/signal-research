@@ -88,12 +88,12 @@ function capTier(cap: number | null): string | null {
 
 function capBadgeStyle(tier: string): string {
   const colors: Record<string, string> = {
-    Mega: "bg-amber-500/15 text-amber-400",
-    Large: "bg-sky-500/15 text-sky-400",
-    Mid: "bg-emerald-500/15 text-emerald-400",
-    Small: "bg-slate-500/15 text-slate-400",
+    Mega: "bg-alert/15 text-alert",
+    Large: "bg-accent/15 text-accent-text",
+    Mid: "bg-up/15 text-up",
+    Small: "bg-flat/15 text-flat",
   };
-  return colors[tier] ?? "bg-slate-500/15 text-slate-400";
+  return colors[tier] ?? "bg-flat/15 text-flat";
 }
 
 function SymbolRow({ symbol }: { readonly symbol: CalendarSymbol }) {

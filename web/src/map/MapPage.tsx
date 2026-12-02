@@ -182,7 +182,7 @@ export function MapPage({ region: _region, onOpenSymbol }: MapPageProps) {
     <main
       data-testid="map-page"
       data-state={mapView.status}
-      className="flex min-h-0 flex-1 flex-col bg-[#000] text-fg"
+      className="flex min-h-0 flex-1 flex-col bg-black text-fg"
     >
       {/* Section title */}
       <div className="shrink-0 px-3 pt-3">
@@ -426,7 +426,7 @@ export function MapPage({ region: _region, onOpenSymbol }: MapPageProps) {
         ) : null}
 
         {/* Main content area */}
-        <div className="flex min-h-0 flex-1 flex-col bg-[#000]">
+        <div className="flex min-h-0 flex-1 flex-col bg-black">
           {/* Top bar: metric + legend */}
           <div className="flex shrink-0 items-center gap-3 border-b border-line px-3 py-1.5">
             <p data-testid="map-metric" className="shrink-0 text-label text-fg-muted">

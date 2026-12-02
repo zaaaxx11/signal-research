@@ -135,7 +135,7 @@ function SidebarBlock({
             <span
               className={cn(
                 "ml-2 shrink-0 tabular-nums",
-                row.transaction_type === "Buy" ? "text-green-400" : "text-red-400",
+                row.transaction_type === "Buy" ? "text-up" : "text-down",
               )}
             >
               {row.transaction_type === "Buy" ? "+" : "-"}
@@ -155,7 +155,7 @@ function TransactionBadge({ type }: { readonly type: "Buy" | "Sale" }) {
     <span
       className={cn(
         "inline-flex items-center rounded px-1.5 py-px text-[11px] font-medium",
-        type === "Buy" ? "bg-green-500/15 text-green-400" : "bg-red-500/15 text-red-400",
+        type === "Buy" ? "bg-up/15 text-up" : "bg-down/15 text-down",
       )}
     >
       {type}
